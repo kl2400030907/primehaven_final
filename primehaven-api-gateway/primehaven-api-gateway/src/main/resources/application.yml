@@ -1,0 +1,47 @@
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - StripPrefix=1
+
+            - id: property-service
+              uri: lb://PROPERTY-SERVICE
+              predicates:
+                - Path=/api/properties/**
+              filters:
+                - StripPrefix=1
+
+            - id: visit-service
+              uri: lb://VISIT-SERVICE
+              predicates:
+                - Path=/api/visits/**
+              filters:
+                - StripPrefix=1
+
+            - id: inquiry-service
+              uri: lb://INQUIRY-SERVICE
+              predicates:
+                - Path=/api/inquiries/**
+              filters:
+                - StripPrefix=1
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
